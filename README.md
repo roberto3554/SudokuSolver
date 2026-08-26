@@ -2,6 +2,10 @@
 
 An efficient Sudoku solver with both command-line (CLI) and graphical (GUI) interfaces written in Python with PyQt5. The core solver is implemented in C for maximum performance.
 
+## Example
+
+![UseExample.png](images/UseExample.png)
+
 ## Features
 
 * Solving using **naked singles**, **box singles**, and **row singles** techniques.
