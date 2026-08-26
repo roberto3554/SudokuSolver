@@ -1,22 +1,42 @@
+/*
+ * =============================================================================
+ * File: square.c
+ * =============================================================================
+ * Description:
+ *   Implements the "naked single" solving technique for a single cell.
+ *
+ * Dependencies:
+ *   - sudoku.h
+ *
+ * Author: [Author Name]
+ * Date: [Creation Date]
+ *
+ * Copyright (c) [Year] [Organization Name]. All rights reserved.
+ * =============================================================================
+ */
+
 #include "sudoku.h"
 
-/* Function to set up the Sudoku puzzle by creating a 3D array of Square structures based on the input puzzle */
-int solveSquare(Square * square) {
-    // Check if the square is already solved
+/* ============================================================================
+ * FUNCTION DEFINITIONS
+ * ============================================================================ */
+
+/**
+ * Solve a cell if it has exactly one candidate.
+ */
+int solve_square(Square * square) {
     if (square->number != 0) {
-        return 1; // Already solved
+        return 1;
     }
 
-    // Try each possible number for the square
     for (int num = 1; num <= SIZE_ROWS; num++) {
-        if (square->possible[num - 1] == 0) { // If the number is possible
-            square->number = num; // Assign the number to the square
-            square->solvable = 0; // Mark the square as not solvable
-            UNSOLVED--; // Decrease the count of unsolved squares
-
-            return 1; // Successfully solved the square
+        if (square->possible[num - 1] == 0) {
+            square->number = num;
+            square->solvable = 0;
+            unsolved--;
+            return 1;
         }
     }
 
-    return 0; // No possible number could solve the square
+    return 0;
 }
